@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ここを見たらご飯に迷わない！豊橋ご飯マップ</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #151515;
+  color: white;
+  font-family: sans-serif;
+}
+
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  background: #202020;
+}
+
+header h1 {
+  font-size: 20px;
+}
+
+.logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.back {
+  display: inline-block;
+  margin: 15px 20px;
+  color: white;
+  text-decoration: none;
+  background: #333;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+#map {
+  width: 100%;
+  height: calc(100vh - 135px);
+  background: #222;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.72) grayscale(0.45);
+}
+
+.custom-pin {
+  background: #e53935;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #252525;
+  color: white;
+}
+
+.popup {
+  width: 220px;
+}
+
+.popup img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  object-position: center center;
+  background: #151515;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.popup h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.popup p {
+  font-size: 12px;
+  color: #ccc;
+  margin-bottom: 10px;
+}
+
+.popup a {
+  display: block;
+  text-align: center;
+  background: #d93636;
+  color: white;
+  text-decoration: none;
+  padding: 9px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ここを見たらご飯に迷わない！豊橋ご飯マップ</h1>
+  <img src="images/AIPRO.jpg" class="logo" alt="地域貢献事業">
+</header>
+
+<a href="index.html" class="back">← ホームに戻る</a>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const map = L.map('map').setView([34.752, 137.382], 14);
+
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }
+).addTo(map);
+
+const shops = [
+
+  {
+    name: "醍醐",
+    address: "愛知県豊橋市堂坂町36",
+    lat: 34.75023455,
+    lng: 137.37766407,
+    image: "LINE_ALBUM_醍醐_261208_1.jpg",
+    detailId: "daigo"
+  },
+
+  {
+    name: "黒田屋",
+    address: "愛知県豊橋市柳生町1-1",
+    lat: 34.7533108,
+    lng: 137.3879861,
+    image: "黒田屋.jpg",
+    detailId: "kurodaya"
+  },
+
+  {
+    name: "ヒグラシ珈琲 豊橋駅前店",
+    address: "愛知県豊橋市大橋通2丁目141-1",
+    lat: 34.7666319,
+    lng: 137.3831438,
+    image: "LINE_ALBUM_ヒグラシ珈琲_261208_1.jpg",
+    detailId: "higurashi"
+  },
+
+  {
+    name: "くいば",
+    address: "愛知県豊橋市中浜町14-2",
+    lat: 34.7418772,
+    lng: 137.3716244,
+    image: "LINE_ALBUM_くいば_261208_1.jpg",
+    detailId: "kuiba"
+  },
+
+  {
+    name: "洋食ビストロにっころや",
+    address: "愛知県豊橋市関屋町4-4",
+    lat: 34.7705321,
+    lng: 137.3898787,
+    image: "LINE_ALBUM_にっころや_261208_1.jpg",
+    detailId: "nikkoroya"
+  },
+
+  {
+    name: "あつみ食堂",
+    address: "愛知県豊橋市山田三番町66",
+    lat: 34.740597,
+    lng: 137.3992741,
+    image: "LINE_ALBUM_あつみ食堂_261208_1.jpg",
+    detailId: "atsumi"
+  },
+
+  {
+    name: "喫茶カチカチ山",
+    address: "愛知県豊橋市小松町37-1",
+    lat: 34.7415241,
+    lng: 137.3893165,
+    image: "LINE_ALBUM_かちかち山_261208_1.jpg",
+    detailId: "kachi"
+  },
+
+  {
+    name: "ハンバーグ専門店オクトパス☆ガーデン",
+    address: "愛知県豊橋市新吉町34",
+    lat: 34.7634828,
+    lng: 137.3937285,
+    image: "LINE_ALBUM_オクトパスガーデン_261208_1.jpg",
+    detailId: "octopus"
+  },
+
+  {
+    name: "中華そば つぼみ",
+    address: "愛知県豊橋市牟呂市場町2-12",
+    lat: 34.7492147,
+    lng: 137.359784,
+    image: "つぼみ.jpg",
+    detailId: "tsubomi"
+  },
+
+  {
+    name: "ラーメンは飲み物です。",
+    address: "愛知県豊橋市山田二番町13-1",
+    lat: 34.742288,
+    lng: 137.3937341,
+    image: "LINE_ALBUM_ラーメンは飲み物です。_261208_1.jpg",
+    detailId: "ramen"
+  },
+
+  {
+    name: "ミルリトン",
+    address: "愛知県豊橋市中浜町192",
+    lat: 34.7397617,
+    lng: 137.3749313,
+    image: "LINE_ALBUM_ミルリトン_261208_2.jpg",
+    detailId: "mirliton"
+  },
+
+  {
+    name: "お亀堂 藤沢店",
+    address: "愛知県豊橋市東小浜町65",
+    lat: 34.742622,
+    lng: 137.375097,
+    image: "LINE_ALBUM_お亀堂_261208_1.jpg",
+    detailId: "okamedo"
+  },
+
+  {
+    name: "Ciel Cafe",
+    address: "愛知県豊橋市山田二番町33-1",
+    lat: 34.7405238,
+    lng: 137.3942202,
+    image: "LINE_ALBUM_Ciel cafe_261208_1.jpg",
+    detailId: "ciel"
+  },
+
+  {
+    name: "三河とんてき JIRO",
+    address: "愛知県豊橋市山田二番町",
+    lat: 34.7422262,
+    lng: 137.3936106,
+    image: "LINE_ALBUM_三河とんてきJIRO_261208_1.jpg",
+    detailId: "jiro"
+  },
+
+  {
+    name: "吉田屋食堂",
+    address: "愛知県豊橋市福岡町6-1",
+    lat: 34.7464526,
+    lng: 137.3869935,
+    image: "LINE_ALBUM_吉田屋食堂_261208_1.jpg",
+    detailId: "yoshidaya"
+  },
+
+  {
+    name: "ノエル こすたりか",
+    address: "愛知県豊橋市柱八番町118",
+    lat: 34.7416667,
+    lng: 137.3783333,
+    image: "LINE_ALBUM_ノエル こすたりか_261208_1.jpg",
+    detailId: "noel"
+  }
+
+];
+
+function createPopup(shop) {
+
+  const destination = shop.detailId
+    ? `detail.html?shop=${shop.detailId}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + " " + shop.address)}`;
+
+  const buttonText = shop.detailId
+    ? "お店の詳細を見る"
+    : "Googleマップで見る";
+
+  return `
+    <div class="popup">
+      <img src="images/${shop.image}" alt="${shop.name}">
+      <h3>${shop.name}</h3>
+      <p>${shop.address}</p>
+      <a href="${destination}" ${shop.detailId ? '' : 'target="_blank" rel="noopener noreferrer"'}>
+        ${buttonText}
+      </a>
+    </div>
+  `;
+}
+
+const redIcon = L.divIcon({
+  className: '',
+  html: '<div class="custom-pin"></div>',
+  iconSize: [22, 22],
+  iconAnchor: [11, 22],
+  popupAnchor: [0, -22]
+});
+
+shops.forEach(shop => {
+
+  L.marker([shop.lat, shop.lng], {
+    icon: redIcon
+  })
+  .addTo(map)
+  .bindPopup(createPopup(shop));
+
+});
+
+</script>
+
+</body>
+</html>

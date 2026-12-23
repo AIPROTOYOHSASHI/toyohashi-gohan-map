@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ここを見たらご飯に迷わない！豊橋ご飯マップ</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background: #151515;
+      color: #fff;
+    }
+
+    header {
+      padding: 18px 7%;
+      background: #151515;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .aipro-logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+
+    .hero {
+      padding: 0;
+    }
+
+    .hero-image {
+      height: calc(100vh - 126px);
+      min-height: 450px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 45px;
+      color: white;
+      background: #151515;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.65)
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .map-button {
+      display: inline-block;
+      background: white;
+      color: #222;
+      padding: 16px 35px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .map-button:hover {
+      background: #e7e2d7;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 35px 20px 70px;
+      background: #151515;
+      color: #fff;
+    }
+
+    .intro h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .intro p {
+      color: #bbb;
+      line-height: 1.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #888;
+      font-size: 12px;
+      background: #151515;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 20px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .aipro-logo {
+        width: 68px;
+        height: 68px;
+      }
+
+      .hero-image {
+        height: calc(100vh - 98px);
+        min-height: 450px;
+        padding: 25px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">ここを見たらご飯に迷わない！豊橋ご飯マップ</div>
+      <img
+        class="aipro-logo"
+        src="images/AIPRO.jpg"
+        alt="AIPRO 愛知大学地域貢献活動団体"
+      >
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image">
+
+        <img class="slide active" src="images/S__26124292.jpg" alt="料理の写真1">
+        <img class="slide" src="images/S__26124293.jpg" alt="料理の写真2">
+        <img class="slide" src="images/S__26124296.jpg" alt="料理の写真3">
+        <img class="slide" src="images/S__26124299.jpg" alt="料理の写真4">
+        <img class="slide" src="images/S__26124300.jpg" alt="料理の写真5">
+        <img class="slide" src="images/S__26124301.jpg" alt="料理の写真6">
+        <img class="slide" src="images/S__26124303.jpg" alt="料理の写真7">
+        <img class="slide" src="images/S__26124304.jpg" alt="料理の写真8">
+
+        <div class="hero-content">
+          <h1>今日の腹ペコ、<br>どこで満たす？</h1>
+          <p>愛大生おすすめのお店を、写真と地図から探してみよう！</p>
+          <a href="map.html" class="map-button">マップを見る →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>愛大生が厳選したご飯屋さん！</h2>
+      <p>
+        愛大生がおすすめの飲食店を紹介する<br>
+        ご飯マップです！
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    愛大生がおすすめする！豊橋ご飯マップ
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    setInterval(() => {
+      slides[currentSlide].classList.remove("active");
+
+      currentSlide = (currentSlide + 1) % slides.length;
+
+      slides[currentSlide].classList.add("active");
+    }, 4500);
+  </script>
+
+</body>
+</html>

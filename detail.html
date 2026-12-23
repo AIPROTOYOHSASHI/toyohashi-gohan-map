@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>お店の詳細 | 豊橋ご飯マップ</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #151515;
+  color: white;
+  font-family: sans-serif;
+}
+
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  background: #202020;
+}
+
+header h1 {
+  font-size: 20px;
+}
+
+.logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.back {
+  display: inline-block;
+  margin: 20px;
+  padding: 10px 18px;
+  background: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+}
+
+.category {
+  color: #d93636;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 30px;
+  margin-bottom: 25px;
+  border-left: 5px solid #d93636;
+  padding-left: 15px;
+}
+
+.main-image {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  object-position: center center;
+  background: #151515;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-wrap;
+  margin-bottom: 35px;
+}
+
+.info {
+  background: #222;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.info h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.info p {
+  color: #ddd;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.map-button {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #d93636;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  font-size: 12px;
+}
+
+@media screen and (max-width: 600px) {
+  header h1 {
+    font-size: 14px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .main-image {
+    max-height: 270px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ここを見たらご飯に迷わない！豊橋ご飯マップ</h1>
+  <img src="images/AIPRO.jpg" class="logo" alt="地域貢献事業">
+</header>
+
+<a href="map.html" class="back">← マップに戻る</a>
+
+<main class="container">
+
+  <p class="category">RESTAURANT INTRODUCTION</p>
+
+  <h2 id="shopName"></h2>
+
+  <img id="shopImage" class="main-image" src="" alt="">
+
+  <div id="shopDescription" class="description"></div>
+
+  <section class="info">
+    <h3>店舗情報</h3>
+    <p id="shopAddress"></p>
+    <a id="mapButton" class="map-button" href="#" target="_blank" rel="noopener noreferrer">
+      Googleマップで見る
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  ここを見たらご飯に迷わない！豊橋ご飯マップ
+</footer>
+
+<script>
+const shops = {
+
+  jiro: {
+    name: "三河とんてき JIRO",
+    image: "LINE_ALBUM_三河とんてきJIRO_261208_1.jpg",
+    address: "愛知県豊橋市山田二番町",
+    description: `ボリュームたっぷりなとんてき定食が売りのお店で、その中でも極とんてき定食に使われるお肉は一頭から六人前しかとることのできない希少部位を使用しています。 毎日60度くらいにもなる厨房で店主の方が焼いているとんてきは、柔らかくてジューシーでご飯が進みます! フランス料理の経験を活かし、調味料にもこだわった味付けは中毒性があり多くの常連客に愛されているお店です！`,
+    mapQuery: "三河とんてきJIRO 豊橋市山田二番町"
+  },
+
+  kurodaya: {
+    name: "黒田屋",
+    image: "黒田屋.jpg",
+    address: "愛知県豊橋市柳生町1-1",
+    description: `一杯のラーメンに込められた魅力
+一言に表すならば、濃厚。
+愛知県豊橋市に店を構える「黒田屋」。柳生橋駅から徒歩圏内にあり、車でも訪れることができる、アクセスの良さが魅力のお店である。
+店の看板ともいえるラーメンは、豚骨醤油をベースとした濃厚な味わいが特徴だ。スープを一口飲めば、豚骨のうま味と醤油のコクが口いっぱいに広がる。麺との相性も良く、食べ進めるほどにその味わいに引き込まれていく。
+また、辛さを楽しめる地獄ラーメンなど、個性豊かなメニューも用意されている。濃厚な味を求める人はもちろん、刺激的な辛さを楽しみたい人にとっても魅力的な一軒である。
+駅からの近さと車での利用のしやすさを兼ね備え、豊橋の街の中で多くの人にラーメンの魅力を届ける黒田屋。
+お腹を満たすだけではなく、濃厚なスープと麺が織りなす一杯の満足感を、ぜひ味わってみてはいかがだろうか。`,
+    mapQuery: "黒田屋 豊橋市柳生町1-1"
+  },
+
+  higurashi: {
+    name: "ヒグラシ珈琲 豊橋駅前店",
+    image: "LINE_ALBUM_ヒグラシ珈琲_261208_1.jpg",
+    address: "愛知県豊橋市大橋通2丁目141-1",
+    description: `豊橋にある昭和レトロな雰囲気が魅力的な喫茶店！ お店で１番人気なオムライスは、豊橋の養鶏場で仕入れた卵が使用されていてふわふわな 食感とチキンライスが抜群です♡ プリンやクリームソーダなど、喫茶店らしいメニューが豊富で何度も行きたくなってしま う！？ 常連さんに長く愛される心温まるお店で、ほっとひと息つきたい方・ゆっくりと待ち合わ せしたい方におすすめ！`,
+    mapQuery: "ヒグラシ珈琲 豊橋駅前店"
+  },
+
+  mirliton: {
+    name: "ミルリトン",
+    image: "LINE_ALBUM_ミルリトン_261208_2.jpg",
+    address: "愛知県豊橋市中浜町192",
+    description: `人気商品はショートケーキ、クッキーシュークリーム、モンブラン、半熟チーズ、バウムクーヘン！そのうちのショートケーキとクッキーシュークリームをいただきました。ショー トケーキはイチゴの甘酸っぱさと生クリームの上品な甘さが絶妙なコンビネーション！クッキーシュークリームは普通のシュークリームとはひと味違い、外側あのカリカリとした 食感が特徴。いつものシュークリームとは少し違った食感を楽しめます！ 老若男女が楽しめる生ケーキ、焼き菓子、おやつ商品が充実！ フランス菓子の魅力を、豊橋で味わってみては？`,
+    mapQuery: "ミルリトン 豊橋市中浜町192"
+  },
+
+  ciel: {
+    name: "Ciel Cafe",
+    image: "LINE_ALBUM_Ciel cafe_261208_1.jpg",
+    address: "愛知県豊橋市山田二番町33-1",
+    description: `「あなたとカフェどんな物語がありますか」
+お店に入れば、パティシエ自慢のケーキが並ぶショーケースがお出迎え。
+若い女性やカップル、地元の方々で賑う店内は、ホワイトベースの淡いパステルカラー。上品な出立ちで、写真映えには十分過ぎるほどである。
+
+「cielcafe」の特徴はタルトケーキが楽しめることである。メニューはチョコレート、抹茶、フルーツなど多様なバリエーションがあり、私もその中から一つを頂いた。
+
+ケーキは様々な表情を見せる。素材の旨みや酸味、歯応えは絶え間なく変化していく。これが柔らかさと硬さが共存する「cielcafe」のタルトケーキだ。
+
+ケーキだけじゃない、アイスコーヒーも一級品である。
+熱帯雨林が育てた、酸味のない深みのある味わいは、お洒落な店内に、暖色の落ち着きをもたらしていく。
+
+実に「飲」、「食」、「住」において上質な体験ができる「cielcafe」は豊橋駅から、わずか徒歩15分と好立地。
+
+カフェ選びには「cielcafe」。
+あなたの日々に感動と彩りを。`,
+    mapQuery: "Ciel Cafe 豊橋市山田二番町"
+  },
+
+  ramen: {
+    name: "ラーメンは飲み物です。",
+    image: "LINE_ALBUM_ラーメンは飲み物です。_261208_1.jpg",
+    address: "愛知県豊橋市山田二番町13-1",
+    description: `人気商品の一つである鶏白湯を食べた感想として、クリーミーかつまろやかなスープが麺やダイブ飯とよくマッチしており、最後まで、美味しく味わえることができた。お店の名前にもある通り、最後までスープを飲みほしてしまうラーメンであった。また、トッピングのチャーシューは肉肉しさが感じられ、歯ごたえ十分である！ 店内の雰囲気は、とても衛生面に気を使われており、きれいである。幅広い年代の方々が訪れ、店員さんも明るくて、気軽に立ち寄ることができる。学生サービスやスタンプカードといった、お客さんを第一に考えた取り組みも行われているため、ぜひ訪れてみては！`,
+    mapQuery: "ラーメンは飲み物です。 豊橋市山田二番町"
+  },
+
+  noel: {
+    name: "ノエル こすたりか",
+    image: "LINE_ALBUM_ノエル こすたりか_261208_1.jpg",
+    address: "愛知県豊橋市柱八番町118",
+    description: `「手軽なフレンチをぜひご賞味ください」
+幅広い世代に愛され続けているお店で、平日になのにも関わらず多くのお客さんが来店していた。
+パスタを始め、ピザやスズキのグリル、牛ステーキなど幅広いメニューがあり、また季節のメニューや月、週代わりのメニューなど、目を引くものが多くあった。
+わたしは定員さんがおすすめする、「小エビと3種チーズのペンネグラタン」をいただいた。
+ランチメニューは単品ではなく、全てがコースになっていて、スープ、選べる前菜、食べ放題のパン、そしてメインの料理を約2000円でいただくことができた。
+味はコースの全てが美味しく、特にメインのペンネグラタンはチーズとベシャメルソースのバランスがとても良く、食べ応えもしっかりとあったためおなか一杯堪能することができた。
+また焼きたてのパンを席まで持ってきてくれるのもありがたく、お腹がいっぱいになっても尚、ついつい頂いてしまった。`,
+    mapQuery: "ノエル こすたりか 豊橋市柱八番町118"
+  },
+
+  tsubomi: {
+    name: "中華そば つぼみ",
+    image: "つぼみ.jpg",
+    address: "愛知県豊橋市牟呂市場町2-12",
+    description: `絶品の中華そばをご賞味あれ！ 店主さんこだわりの1品である中華そばの塩は、20年という年月の中日々試行錯誤を重ね、全てのお客様に満足いただけるように、変わらない味を進化させているそうです！ 味わい深いスープと麺の相性が抜群の逸品です！`,
+    mapQuery: "中華そば つぼみ 豊橋市牟呂市場町2-12"
+  },
+
+  kuiba: {
+    name: "くいば",
+    image: "LINE_ALBUM_くいば_261208_1.jpg",
+    address: "愛知県豊橋市中浜町14-2",
+    description: `餃子は、皮がパリッとしていて、中の餡がジューシー。肉の旨味とニンニクの風味がしっかり感じられたところが美味しかった。
+おつまみチャーシューは、チャーシューが柔らかく、ほどよい塩気と肉の旨味があり、ネギとの相性が良かった。実際にくいばはチャーシューにこだわり秀麗豚を使っている。
+地獄ラーメンは辛さだけでなく、濃厚なスープのコクと旨味が感じられたところが美味しかったそのほかにもラーメン、まぜそばもいただいた。
+特に太麺に濃厚なスープがよく絡んで、食べ応えがある。
+カウンター席で、中でラーメンを作っている様子を見ることができて楽しかった。これがお店としての自販できるポイントである。
+客層としては、学校終わりの学生や仕事終わりの方の夜ご飯として利用されることが多い。`,
+    mapQuery: "くいば 豊橋市中浜町14-2"
+  },
+
+  nikkoroya: {
+    name: "洋食ビストロにっころや",
+    image: "LINE_ALBUM_にっころや_261208_1.jpg",
+    address: "愛知県豊橋市関屋町4-4",
+    description: `目玉のMIX プレートには、有頭エビ、メンチカツ、オムレツがついておりテーブルに出てきた瞬間から食欲をそそられる。
+さらな、どれから食べていこうか悩んでしまうほどプレートが綺麗に盛り付けられている。
+特に食べた中で美味しかったものとして、やはり有頭エビのエビフライである。中までパンパンに詰まりプリプリして食べ応え抜群でとても美味しかった。女子会やデートに使われるように店内はとても落ち着いた雰囲気で、のんびりと食事を楽しむことができる。さらに、店内にはテラス席も用意されており、景色を見ながら食事を楽しむことができる。店主日＜中でも夕方の景色が特に綺麗である。
+また、料理はすべて手作りで手間と時間がかかっているが全ての料理が1500円～2,000円で食べられるように物価高の このご時世でも工夫がなされている。`,
+    mapQuery: "洋食ビストロにっころや 豊橋市関屋町4-4"
+  },
+
+  daigo: {
+    name: "醍醐",
+    image: "LINE_ALBUM_醍醐_261208_1.jpg",
+    address: "愛知県豊橋市堂坂町36",
+    description: `日替わりランチのチーズチキンカツは、厚みのあるお肉で、噛むほどにお肉のおいしさを感じられ、ソースのコクとチーズの甘み・食感が絶妙！濃厚ながらもしっこくなく、ご飯が進む味付け。セットにはお味噌汁や漬物、サラダもついていて、栄養もとれるメニューとなってます！ランチの値段は1000～1500円とリーズナブルな価格でおいしさとボリュームを楽しめる大満足の一品。
+お腹も心も満たされる、賛沢なランチタイムをぜひお楽しみください！`,
+    mapQuery: "醍醐 豊橋市堂坂町36"
+  },
+
+  octopus: {
+    name: "ハンバーグ専門店オクトパス☆ガーデン",
+    image: "オクトパスガーデン２.jpg",
+    address: "愛知県豊橋市新吉町34",
+    description: `ひとつひとつに、ていねいさを込めて
+
+このお店の魅力は、料理から接客に至るまであらゆる面で「ていねいさ」を大切にしていることである。
+看板料理のハンバーグは、つなぎが入っていない牛肉100％で丁寧に焼き上げられた一品。実際に食べてみるとハンバーグのおいしさはもちろんのこと、ご飯や付け合わせの野菜までおいしく、料理全体への強いこだわりが感じられる。それもそのはず、料理のほとんどを手作りしていたり使う食材はなるべく地物にこだわっていたりするため大手には決してたどり着けないおいしさがあるからだ。
+創業20周年を迎えた地域密着型のレストランであるオクトパスガーデン。幅広い世代から愛される「ていねいさ」にこだわりぬいた料理と接客を一度味わってみてはいかがだろうか。`,
+    mapQuery: "オクトパスガーデン 豊橋市新吉町34"
+  },
+
+  kachi: {
+    name: "喫茶カチカチ山",
+    image: "LINE_ALBUM_かちかち山_261208_1.jpg",
+    address: "愛知県豊橋市小松町37-1",
+    description: `愛知大学豊橋キャンパスのすぐそばお店！
+
+長年にわたり、愛大生のお腹を満たしてきた、まさに学生にとって馴染み深い一軒です。
+
+特に注目したいのが、日替わりランチ。なんと700円というリーズナブルな価格で楽しめるのが魅力です！毎日のランチにも気軽に利用でき、お財布に優しいのも嬉しいポイント。
+
+大学帰りや友人との食事はもちろん、愛大生以外の方にもぜひ足を運んでほしいお店です。豊橋でコスパの良いランチを探しているなら、ぜひ一度訪れてみてください！`,
+    mapQuery: "喫茶カチカチ山 豊橋市小松町37-1"
+  },
+
+  atsumi: {
+    name: "あつみ食堂",
+    image: "atumisyokudou2.jpg",
+    address: "愛知県豊橋市山田三番町66",
+    description: `〜Dear meal〜食事に彩りを
+
+一言に表すならば、桃源郷。
+高師台地の東端で、あつみの魅力を奏でる、お店があった。
+日本人の性であろうか。店内には、木が張り巡らされ、空間そのものが私達の心の中に直接、温もりで包まれる。
+魚の煮付けやヒレカツ、ビュッフェなど様々なメニューが存在する中、私は味噌カツを選んだ。
+とても美味しかった。
+いや、五感で感じるとはこの事か、衣はサクサクで肉は柔らかく、極め付けにご飯も味噌汁も一級品であり、まるで身体が勝手に金輪際このようなヒレカツは現れないとでも言っているようで、あつみ食堂が提供する「食」、「住」を身体一つで体感した。
+
+この地域の民俗文化の1ピースを担う「あつみ食堂」は愛知大学前駅から徒歩約25分、特別な休日にぜひ選んでみてはいかがでしょうか。`,
+    mapQuery: "あつみ食堂 豊橋市山田三番町66"
+  },
+
+  okamedo: {
+    name: "お亀堂 藤沢店",
+    image: "お亀堂２.jpg",
+    address: "愛知県豊橋市東小浜町65",
+    description: `とり麺は鶏肉ベースの出汁が効いた至高の逸品。出汁の味はしっかりしているが、あっさりしている絶妙なバランスをご賞味ください。
+食後のあんみつもぜひ！`,
+    mapQuery: "お亀堂 藤沢店 豊橋市東小浜町65"
+  },
+
+  yoshidaya: {
+    name: "吉田屋食堂",
+    image: "LINE_ALBUM_吉田屋食堂_261208_1.jpg",
+    address: "愛知県豊橋市福岡町6-1",
+    description: `愛知大学から歩いてすぐ！昔ながらのご飯屋さんです！
+圧倒的な安さと量、そして営業時間が深夜2時まで営業しているというところも大きな特徴で、学生から家族連れまで幅広い層のお客さんが足を運ぶご飯屋さんです！
+店主自慢のメニューである生姜焼き定食は、一口食べるたびにどんどんご飯が進むような味付けになっていておすすめです！
+お腹を空かせた学生、栄養バランスの良いご飯を食べたい方にはすごくおすすめなお店です！`,
+    mapQuery: "吉田屋食堂 豊橋市福岡町6-1"
+  }
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const shopId = params.get("shop") || "jiro";
+
+const shop = shops[shopId];
+
+if (shop) {
+
+  document.title = shop.name + " | 豊橋ご飯マップ";
+
+  document.getElementById("shopName").textContent = shop.name;
+
+  document.getElementById("shopImage").src =
+    "images/" + shop.image;
+
+  document.getElementById("shopImage").alt = shop.name;
+
+  document.getElementById("shopDescription").textContent =
+    shop.description;
+
+  document.getElementById("shopAddress").textContent =
+    shop.address;
+
+  document.getElementById("mapButton").href =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(shop.mapQuery);
+
+} else {
+
+  document.getElementById("shopName").textContent =
+    "店舗が見つかりません";
+
+  document.getElementById("shopDescription").textContent =
+    "指定された店舗情報がありません。マップから選び直してください。";
+
+  document.getElementById("shopImage").style.display = "none";
+  document.getElementById("mapButton").style.display = "none";
+
+}
+</script>
+
+</body>
+</html>
